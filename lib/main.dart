@@ -16,11 +16,13 @@ class MyApp extends StatelessWidget {
         '/': (context) => const HomeScreen(),
         '/details': (context) => const DetailsScreen(),
         '/final': (context) => const FinalScreen(),
+        '/settings': (context) => const SettingsScreen(),
       },
     );
   }
 }
 
+// -------------------- HomeScreen --------------------
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -34,7 +36,19 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('HomeScreen')),
+      appBar: AppBar(
+        title: const Text('HomeScreen'),
+        backgroundColor: Colors.teal,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.pushNamed(context, '/settings');
+            },
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -65,6 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+// -------------------- DetailsScreen --------------------
 class DetailsScreen extends StatefulWidget {
   const DetailsScreen({super.key});
 
@@ -77,10 +92,23 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final String homeText = ModalRoute.of(context)?.settings.arguments as String? ?? '';
+    final String homeText =
+        ModalRoute.of(context)?.settings.arguments as String? ?? '';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('DetailsScreen')),
+      appBar: AppBar(
+        title: const Text('DetailsScreen'),
+        backgroundColor: Colors.teal,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.pushNamed(context, '/settings');
+            },
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -120,15 +148,29 @@ class _DetailsScreenState extends State<DetailsScreen> {
   }
 }
 
+// -------------------- FinalScreen --------------------
 class FinalScreen extends StatelessWidget {
   const FinalScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final String resultText = ModalRoute.of(context)?.settings.arguments as String? ?? '';
+    final String resultText =
+        ModalRoute.of(context)?.settings.arguments as String? ?? '';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('FinalScreen')),
+      appBar: AppBar(
+        title: const Text('FinalScreen'),
+        backgroundColor: Colors.teal,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.pushNamed(context, '/settings');
+            },
+          ),
+        ],
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -137,6 +179,27 @@ class FinalScreen extends StatelessWidget {
             style: const TextStyle(fontSize: 18),
             textAlign: TextAlign.center,
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// -------------------- SettingsScreen --------------------
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Settings'),
+        backgroundColor: Colors.teal,
+      ),
+      body: const Center(
+        child: Text(
+          'Settings Screen',
+          style: TextStyle(fontSize: 18),
         ),
       ),
     );
